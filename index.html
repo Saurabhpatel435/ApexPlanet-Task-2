@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexPlanet | Task 2 - Intermediate Web Dev</title>
+    
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Flexbox Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fa-solid fa-layer-group brand-icon"></i>
+            <span>ApexPlanet <strong>Task-02</strong></span>
+        </div>
+        <div class="nav-links">
+            <a href="#form-section"><i class="fa-regular fa-paper-plane"></i> Contact</a>
+            <a href="#todo-section"><i class="fa-solid fa-list-check"></i> Task Board</a>
+        </div>
+    </nav>
+
+    <!-- Main Container using CSS Grid -->
+    <main class="grid-container">
+        
+        <!-- SECTION 1: Interactive Contact Form -->
+        <section id="form-section" class="card">
+            <div class="card-header">
+                <span class="badge"><i class="fa-solid fa-envelope"></i> Interactive Form</span>
+                <h2>Get in Touch</h2>
+                <p>Fill out the form with real-time validation checks.</p>
+            </div>
+
+            <form id="contactForm" class="contact-form" novalidate>
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-user field-icon"></i>
+                        <input type="text" id="name" placeholder="Enter your name" autocomplete="off">
+                    </div>
+                    <span class="error-msg" id="nameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-envelope field-icon"></i>
+                        <input type="email" id="email" placeholder="xyz@example.com" autocomplete="off">
+                    </div>
+                    <span class="error-msg" id="emailError"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <span>Send Message</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+        </section>
+
+        <!-- SECTION 2: Dynamic To-Do Task Board -->
+        <section id="todo-section" class="card">
+            <div class="card-header">
+                <span class="badge badge-accent"><i class="fa-solid fa-check-double"></i> DOM Manipulation</span>
+                <h2>Task Manager</h2>
+                <p>Add and manage your daily internship tasks dynamically.</p>
+            </div>
+
+            <div class="todo-input-box">
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-plus field-icon"></i>
+                    <input type="text" id="taskInput" placeholder="Add a new task...">
+                </div>
+                <button id="addTaskBtn" class="btn btn-accent">Add Task</button>
+            </div>
+
+            <!-- Task List Container -->
+            <ul id="taskList" class="task-list">
+                <!-- JS dynamically renders list items here -->
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification for Form Feedback -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-circle-check toast-icon"></i>
+        <span id="toastMsg">Action successful!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
